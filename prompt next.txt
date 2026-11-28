@@ -1,0 +1,4 @@
+Torne o rtk o padrão nesse projeto para agentes futuros, escreva o plano para aplicação do projeto dividido em tasks
+  com volume esforço equivalentes, instrua no plano que cada task deve ser tratada como uma parte em que ao final a
+  pausa é obrigatória, ou seja, quaisque agentes que venham a fazer essas tasks seguindo o plano, não podem tentar
+  fazer todas as tasks em sequencia sem parar

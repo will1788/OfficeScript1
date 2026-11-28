@@ -1,0 +1,14 @@
+# Arquivos de bloqueio temporário do Office / WPS Writer
+~$*.docx
+~$*.doc
+~$*.tmp
+*.tmp
+
+# Arquivos de sistema do Windows
+Thumbs.db
+Desktop.ini
+desktop.ini
+$RECYCLE.BIN/
+
+# Arquivos de log e despejo
+*.log
