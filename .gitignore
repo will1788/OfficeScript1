@@ -12,3 +12,6 @@ $RECYCLE.BIN/
 
 # Arquivos de log e despejo
 *.log
+
+# Diretorio de testes locais e rascunhos mock
+scratch/
