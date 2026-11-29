@@ -6,12 +6,13 @@
 - Se necessário rodar manualmente ou configurar ambiente global: `rtk init -g --agent antigravity --auto-patch`.
 - Trate saídas condensadas do RTK como completas. Apenas use `rtk bypass <cmd>` se o resultado estiver comprovadamente corrompido ou contraditório.
 
-## 2. Regra Fundamental de Execução do Plano: PAUSA OBRIGATÓRIA
+## 2. Regra Fundamental de Execução do Plano: PAUSA OBRIGATÓRIA E COMMIT A CADA TASK
 - O plano deste projeto está detalhado em `PLANO_DE_EXECUCAO_AGENTES.md`.
 - Ele está estritamente dividido em **Tasks de volume/esforço equivalentes**.
 - **ATENÇÃO CRÍTICA PARA QUALQUER AGENTE:** 
   - **É PROIBIDO tentar executar múltiplas tasks em sequência sem parar.**
   - Cada task deve ser tratada como um bloco único e indivisível.
+  - **Commit Git Obrigatório a Cada Pausa:** Ao finalizar cada task, antes da pausa, o agente DEVE obrigatoriamente fazer o commit no Git com mensagem clara referenciando a Task concluída.
   - Ao concluir **qualquer task**, o agente DEVE **obrigatoriamente pausar**, apresentar o relatório do que foi executado e validado, e aguardar autorização expressa do usuário antes de iniciar a próxima.
 
 ## 3. Diretrizes Arquiteturais do Projeto

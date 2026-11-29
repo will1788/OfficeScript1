@@ -4,12 +4,14 @@ Este documento estabelece a arquitetura, o diagnóstico e o roteiro estrito de t
 
 ---
 
-## ⚠️ REGRA FUNDAMENTAL PARA AGENTES: PAUSA OBRIGATÓRIA ENTRE TASKS
+## ⚠️ REGRA FUNDAMENTAL PARA AGENTES: COMMIT GIT E PAUSA OBRIGATÓRIA ENTRE TASKS
 
 > [!IMPORTANT]
 > **NÃO EXECUTE TODAS AS TASKS EM SEQUÊNCIA.**
 > Cada tarefa deste plano foi calibrada com volume de esforço equivalente e limites claros.
-> Ao concluir uma Task, o agente **DEVE OBRIGATORIAMENTE PARAR**.
+> Ao concluir uma Task:
+> 1. O agente **DEVE OBRIGATORIAMENTE realizar o commit no Git** (`git add -A` e `git commit -m "feat/refactor: ... (Task X)"`).
+> 2. O agente **DEVE OBRIGATORIAMENTE PARAR**.
 > É estritamente vedado iniciar a task seguinte sem apresentar os resultados da task recém-concluída e obter autorização expressa do usuário.
 
 ---
