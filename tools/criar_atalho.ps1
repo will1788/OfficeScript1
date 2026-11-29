@@ -1,10 +1,21 @@
 # Cria atalhos nativos .lnk configurados em modo minimizado com icone permanente
 [CmdletBinding()]
 param(
-    [string]$ShortcutPath = (Join-Path (Resolve-Path "$PSScriptRoot\..").Path "Abrir.lnk"),
-    [string]$WorkingDir = (Resolve-Path "$PSScriptRoot\..").Path,
-    [string]$IconPath = (Join-Path (Resolve-Path "$PSScriptRoot").Path "wps.ico")
+    [string]$ShortcutPath,
+    [string]$WorkingDir,
+    [string]$IconPath
 )
+
+$scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+if (-not $WorkingDir) {
+    $WorkingDir = (Resolve-Path "$scriptDir\..").Path
+}
+if (-not $ShortcutPath) {
+    $ShortcutPath = Join-Path $WorkingDir "Abrir.lnk"
+}
+if (-not $IconPath) {
+    $IconPath = Join-Path $scriptDir "wps.ico"
+}
 
 $targetScript = Join-Path $WorkingDir "tools\abrir.cmd"
 
