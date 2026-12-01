@@ -13,14 +13,15 @@ if not "%~1"=="" (
     set "WPS_BASE=%LOCALAPPDATA%\Kingsoft\WPS Office"
 )
 
-echo [1/4] Finalizando processos em segundo plano...
+echo [1/5] Finalizando processos em segundo plano...
 taskkill /f /im wpscloudsvr.exe >nul 2>&1
 taskkill /f /im promecefpluginhost.exe >nul 2>&1
 taskkill /f /im wpscenter.exe >nul 2>&1
 taskkill /f /im wpscloudlaunch.exe >nul 2>&1
-echo   - Processos de nuvem finalizados com sucesso.
+taskkill /f /im wpspdf.exe >nul 2>&1
+echo   - Processos de nuvem e WPS PDF finalizados com sucesso.
 
-echo [2/4] Desativando tarefas agendadas no Task Scheduler...
+echo [2/5] Desativando tarefas agendadas no Task Scheduler...
 schtasks /change /tn "\WpsExternal_%USERNAME%_startup" /disable >nul 2>&1
 schtasks /change /tn "\WpsExternal_%USERNAME%_interval" /disable >nul 2>&1
 
@@ -31,7 +32,7 @@ for /f "tokens=1 delims=," %%T in ('schtasks /query /fo csv 2^>nul ^| findstr /i
 )
 echo   - Tarefas agendadas WpsExternal desativadas com sucesso.
 
-echo [3/4] Neutralizando binarios da versao ativa...
+echo [3/5] Neutralizando binarios da versao ativa...
 if not exist "%WPS_BASE%" (
     echo   [AVISO] Diretorio do WPS nao encontrado em: "%WPS_BASE%"
     echo   [INFO] Executando fora da maquina de producao.
@@ -58,14 +59,30 @@ if defined ACTIVE_OFFICE (
         ren "!ACTIVE_OFFICE!\wpscenter.exe" "wpscenter.exe.bak" >nul 2>&1
         echo   - wpscenter.exe desarmado: renomeado para .bak.
     )
+    if exist "!ACTIVE_OFFICE!\wpspdf.exe" (
+        ren "!ACTIVE_OFFICE!\wpspdf.exe" "wpspdf.exe.bak" >nul 2>&1
+        echo   - wpspdf.exe desarmado: renomeado para .bak.
+    )
 ) else (
     echo   - Nenhuma pasta de versao com wps.exe foi encontrada em "%WPS_BASE%".
 )
 
 :reg_step
-echo [4/4] Ajustando registro do Windows (Tray)...
+echo [4/5] Ajustando registro do Windows (Tray)...
 reg add "HKCU\Software\Kingsoft\WPSCloud\usercenter\tray" /v "TrayStartWithWpsStart" /t REG_SZ /d "false" /f >nul 2>&1
 echo   - Registro configurado para nao iniciar bandeja no logon.
+
+echo [5/5] Desativando atalhos WPS PDF e WPS Office (sem excluir)...
+for %%D in ("%USERPROFILE%\Desktop" "%APPDATA%\Microsoft\Windows\Start Menu\Programs" "%ProgramData%\Microsoft\Windows\Start Menu\Programs") do (
+    for %%L in ("WPS PDF.lnk" "WPS Office.lnk") do (
+        if exist "%%~D\%%~L" (
+            if exist "%%~D\%%~L.bak" attrib -h "%%~D\%%~L.bak" >nul 2>&1
+            move /y "%%~D\%%~L" "%%~D\%%~L.bak" >nul 2>&1
+            attrib +h "%%~D\%%~L.bak" >nul 2>&1
+            echo   - Atalho desativado e ocultado: "%%~D\%%~L.bak"
+        )
+    )
+)
 
 echo =======================================================
 echo   Neutralizacao concluida com sucesso!
