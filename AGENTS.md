@@ -15,7 +15,12 @@
   - **Commit Git Obrigatório a Cada Pausa:** Ao finalizar cada task, antes da pausa, o agente DEVE obrigatoriamente fazer o commit no Git com mensagem clara referenciando a Task concluída.
   - Ao concluir **qualquer task**, o agente DEVE **obrigatoriamente pausar**, apresentar o relatório do que foi executado e validado, e aguardar autorização expressa do usuário antes de iniciar a próxima.
 
-## 3. Diretrizes Arquiteturais do Projeto
+## 3. Regra Obrigatória de Registro de Issues (`ISSUES.md`)
+- **Qualquer pedido, correção, melhoria ou alteração neste projeto DEVE obrigatoriamente ser registrado primeiro como um novo issue em `ISSUES.md`.**
+- É proibido iniciar alterações de código ou sistema antes de criar/registrar o issue correspondente com o escopo e o plano.
+- Ao concluir a implementação, o agente DEVE atualizar o respectivo issue em `ISSUES.md` na seção **Aplicação e Dados para Consulta / Reversão**, documentando exatamente o que foi feito, caminhos alterados, tarefas/chaves modificadas e instruções claras de reversão.
+
+## 4. Diretrizes Arquiteturais do Projeto
 1. **WRITE.docx:** Este arquivo é sagrado. **NUNCA deve ser renomeado** e deve permanecer sempre na raiz do projeto.
 2. **Raiz Limpa:** Na raiz (`C:\ffmpeg\WPS Script\`), deve permanecer apenas o estritamente essencial: `WRITE.docx`, o acionador principal (`Abrir.exe` ou `Abrir.lnk`) e arquivos de governança do projeto.
 3. **Subpastas:** Scripts de suporte, reparo e manutenção devem residir em `tools/`. Documentos técnicos devem residir em `docs/`.

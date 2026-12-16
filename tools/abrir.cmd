@@ -10,11 +10,24 @@ if not defined WPS_BASE set "WPS_BASE=%LOCALAPPDATA%\Kingsoft\WPS Office"
 
 rem Busca dinamica pela versao integra mais recente
 set "WPS_EXE="
+set "WPS_OFFICE_DIR="
 for /f "delims=" %%D in ('dir /b /ad /o-n "%WPS_BASE%" 2^>nul') do (
     if not defined WPS_EXE (
         if exist "%WPS_BASE%\%%D\office6\wps.exe" (
+            set "WPS_OFFICE_DIR=%WPS_BASE%\%%D\office6"
             set "WPS_EXE=%WPS_BASE%\%%D\office6\wps.exe"
         )
+    )
+)
+
+rem Checagem ultraleve: apenas neutraliza se os binarios de nuvem/pop-up reaparecerem
+if defined WPS_OFFICE_DIR (
+    if exist "!WPS_OFFICE_DIR!\wpscloudsvr.exe" (
+        call "%~dp0desativar_nuvem.cmd" "%WPS_BASE%" >nul 2>&1
+    ) else if exist "!WPS_OFFICE_DIR!\wpscenter.exe" (
+        call "%~dp0desativar_nuvem.cmd" "%WPS_BASE%" >nul 2>&1
+    ) else if exist "!WPS_OFFICE_DIR!\wpscloudlaunch.exe" (
+        call "%~dp0desativar_nuvem.cmd" "%WPS_BASE%" >nul 2>&1
     )
 )
 

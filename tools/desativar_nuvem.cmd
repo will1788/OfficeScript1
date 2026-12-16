@@ -19,18 +19,20 @@ taskkill /f /im promecefpluginhost.exe >nul 2>&1
 taskkill /f /im wpscenter.exe >nul 2>&1
 taskkill /f /im wpscloudlaunch.exe >nul 2>&1
 taskkill /f /im wpspdf.exe >nul 2>&1
-echo   - Processos de nuvem e WPS PDF finalizados com sucesso.
+powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name='wps.exe'\" | Where-Object { $_.CommandLine -match '--from=qing|CefRenderEntryPoint|aspcenter\.dll' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }" >nul 2>&1
+echo   - Processos de nuvem, CEF, service program, pop-ups e WPS PDF finalizados com sucesso.
 
 echo [2/5] Desativando tarefas agendadas no Task Scheduler...
 schtasks /change /tn "\WpsExternal_%USERNAME%_startup" /disable >nul 2>&1
 schtasks /change /tn "\WpsExternal_%USERNAME%_interval" /disable >nul 2>&1
+schtasks /change /tn "\WpsUpdateTask_%USERNAME%" /disable >nul 2>&1
 
-rem Varre e desativa quaisquer outras tarefas contendo WpsExternal
-for /f "tokens=1 delims=," %%T in ('schtasks /query /fo csv 2^>nul ^| findstr /i "WpsExternal"') do (
+rem Varre e desativa quaisquer outras tarefas contendo WpsExternal ou WpsUpdateTask
+for /f "tokens=1 delims=," %%T in ('schtasks /query /fo csv 2^>nul ^| findstr /i "WpsExternal WpsUpdateTask"') do (
     set "TASK_NAME=%%~T"
     schtasks /change /tn "!TASK_NAME!" /disable >nul 2>&1
 )
-echo   - Tarefas agendadas WpsExternal desativadas com sucesso.
+echo   - Tarefas agendadas WpsExternal e WpsUpdateTask desativadas com sucesso.
 
 echo [3/5] Neutralizando binarios da versao ativa...
 if not exist "%WPS_BASE%" (
@@ -51,17 +53,11 @@ for /f "delims=" %%D in ('dir /b /ad /o-n "%WPS_BASE%" 2^>nul') do (
 
 if defined ACTIVE_OFFICE (
     echo   - Versao ativa identificada: "!ACTIVE_OFFICE!"
-    if exist "!ACTIVE_OFFICE!\wpscloudsvr.exe" (
-        ren "!ACTIVE_OFFICE!\wpscloudsvr.exe" "wpscloudsvr.exe.bak" >nul 2>&1
-        echo   - wpscloudsvr.exe desarmado: renomeado para .bak.
-    )
-    if exist "!ACTIVE_OFFICE!\wpscenter.exe" (
-        ren "!ACTIVE_OFFICE!\wpscenter.exe" "wpscenter.exe.bak" >nul 2>&1
-        echo   - wpscenter.exe desarmado: renomeado para .bak.
-    )
-    if exist "!ACTIVE_OFFICE!\wpspdf.exe" (
-        ren "!ACTIVE_OFFICE!\wpspdf.exe" "wpspdf.exe.bak" >nul 2>&1
-        echo   - wpspdf.exe desarmado: renomeado para .bak.
+    for %%F in (wpscloudsvr.exe wpscloudlaunch.exe wpscenter.exe wpspdf.exe) do (
+        if exist "!ACTIVE_OFFICE!\%%F" (
+            move /y "!ACTIVE_OFFICE!\%%F" "!ACTIVE_OFFICE!\%%F.bak" >nul 2>&1
+            echo   - %%F desarmado: movido para %%F.bak.
+        )
     )
 ) else (
     echo   - Nenhuma pasta de versao com wps.exe foi encontrada em "%WPS_BASE%".
